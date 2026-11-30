@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- Idioma da página (WCAG 3.1.1). -->
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Cada página precisa de um título DIFERENTE e descritivo (WCAG 2.4.2). -->
+  <!-- [ALTERADO] Nome alinhado ao index.html (consistência, WCAG 3.2.4). -->
+  <title>Projetos — Mateus Souza Marcondes | Gestão da Informação</title>
+
+  <!-- Mesma folha de estilo única do index.html. -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Scripts desta página (defer = rodam depois de ler o HTML). -->
+  <script src="js/menu.js" defer></script>      <!-- menu hambúrguer -->
+  <script src="js/tema.js" defer></script>      <!-- tema claro/escuro -->
+  <script src="js/projetos.js" defer></script>  <!-- cards dinâmicos + filtro -->
+  <!-- [NOVO] Painel de acessibilidade, igual ao do index.html. As escolhas
+       feitas em uma página valem na outra (ficam no localStorage). -->
+  <script src="js/acessibilidade.js" defer></script>
+</head>
+
+<body>
+
+  <!-- Skip link (WCAG 2.4.1): atalho para o conteúdo principal. -->
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+  <!-- Cabeçalho igual ao do index.html, para a navegação ser consistente
+       entre as páginas (WCAG 3.2.3). -->
+  <header>
+    <h1>Mateus Souza Marcondes</h1>
+    <p>Estudante de Tecnologia em Gestão da Informação</p>
+
+    <nav aria-label="Principal">
+      <button type="button" class="menu-botao"
+              aria-expanded="false" aria-controls="menu-principal">Menu</button>
+      <ul id="menu-principal">
+        <li><a href="index.html">Início</a></li>
+        <!-- aria-current="page" marca a página atual (o CSS destaca com negrito). -->
+        <li><a href="projetos.html" aria-current="page">Projetos</a></li>
+      </ul>
+    </nav>
+    <!-- [ALTERADO] Mesmo grupo de botões do index.html: tema + acessibilidade. -->
+    <div class="acoes-cabecalho">
+    <button type="button" id="botao-tema" aria-pressed="false">Tema escuro</button>
+      <button type="button" id="botao-acessibilidade">Acessibilidade</button>
+    </div>
+  </header>
+
+  <main id="conteudo-principal" tabindex="-1">
+
+    <section id="catalogo" aria-labelledby="titulo-catalogo">
+      <h2 id="titulo-catalogo">Meus projetos</h2>
+
+      <!-- FILTRO POR CATEGORIA
+           role="group" + aria-label dão um nome ao conjunto de botões.
+           aria-pressed indica qual filtro está ativo (atualizado por js/projetos.js). -->
+      <div id="filtros" role="group" aria-label="Filtrar por categoria">
+        <button type="button" data-categoria="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-categoria="web" aria-pressed="false">Web</button>
+        <button type="button" data-categoria="dados" aria-pressed="false">Dados</button>
+        <button type="button" data-categoria="gestao" aria-pressed="false">Gestão</button>
+      </div>
+
+      <!-- Região anunciada por leitores de tela quando o filtro muda
+           (ex.: "3 projeto(s) exibido(s)..."). Fica invisível na tela.
+           WCAG 4.1.3 — Mensagens de status. -->
+      <p id="status-filtro" role="status" aria-live="polite" class="sr-only"></p>
+
+      <!-- Os cards são criados por js/projetos.js a partir de data/projetos.json.
+           Para adicionar um projeto, edite apenas o JSON. -->
+      <div id="lista-projetos-cards"></div>
+    </section>
+
+  </main>
+
+  <footer>
+  <p>&copy; 2026 Mateus Souza Marcondes - Projeto acadêmico.</p>
+  <p>Feito com HTML, CSS, JavaScript e foco em acessibilidade.</p>
+  </footer>
+
+</body>
+</html>

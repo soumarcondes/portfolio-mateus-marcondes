@@ -1,0 +1,26 @@
+[
+    {
+        "id": 1,
+        "titulo": "Portfólio Acessível",
+        "descricao": "Site pessoal com HTML semântico, CSS responsivo e JavaScript, seguindo a WCAG 2.2 nível AA.",
+        "tecnologias": ["HTML", "CSS", "JavaScript"],
+        "categoria": "web",
+        "link": "index.html"
+    },
+    {
+        "id": 2,
+        "titulo": "Controle de Estoque",
+        "descricao": "Planilha com fórmulas e gráficos para controlar entradas e saídas de produtos.",
+        "tecnologias": ["Excel"],
+        "categoria": "dados",
+        "link": "#"
+    },
+    {
+        "id": 3,
+        "titulo": "Mapa de Processos",
+        "descricao": "Modelagem do fluxo de atendimento de uma empresa fictícia.",
+        "tecnologias": ["BPMN"],
+        "categoria": "gestao",
+        "link": "#"
+    }
+]

@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<!-- O atributo lang informa o idioma da página: o leitor de tela usa a
+     pronúncia correta. Critério WCAG 3.1.1 — Idioma da página. -->
+<html lang="pt-BR">
+
+<head>
+  <!-- charset UTF-8 garante a acentuação correta (á, ç, ã...). -->
+  <meta charset="UTF-8" />
+
+  <!-- viewport: base do design responsivo (mobile-first). -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- title descritivo e único: aparece na aba e é a primeira coisa lida
+       por leitores de tela. Critério WCAG 2.4.2 — Título da página. -->
+  <title>Portfólio — Mateus Souza Marcondes | Gestão da Informação</title>
+
+    <!-- CSS: toda a folha de estilo está em um único arquivo (css/style.css).
+       Dentro dele, as seções seguem do mais geral ao mais específico:
+       reset, variáveis, base, layout e componentes. -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- JavaScript com "defer": o navegador só executa o script depois de ler
+       todo o HTML, então os elementos já existem quando o código roda. -->
+  <script src="js/menu.js" defer></script>        <!-- menu hambúrguer (Encontro 7) -->
+  <script src="js/tema.js" defer></script>        <!-- tema claro/escuro (Encontro 7) -->
+  <script src="js/formulario.js" defer></script>  <!-- validação do formulário (Encontro 8) -->
+  <!-- [NOVO] js/acessibilidade.js: cria o painel de acessibilidade (cores para
+       daltonismo, alto contraste, tamanho do texto, fonte para dislexia e
+       leitura em voz alta) e lembra as escolhas da pessoa. Vem DEPOIS de
+       tema.js para as duas funções conviverem (tema claro/escuro + paleta). -->
+  <script src="js/acessibilidade.js" defer></script>
+</head>
+
+<body>
+
+<!--  =========================================================
+      SKIP LINK (WCAG 2.4.1 — Ignorar blocos)
+      Primeiro elemento focável da página. Fica invisível até
+      receber Tab. O href aponta para o id do <main>.
+      ========================================================= -->
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+  <!-- =========================================================
+       CABEÇALHO
+       Contém o título principal (h1), o cargo, a navegação e o
+       botão de tema. O CSS posiciona cada item com Grid e mantém o cabeçalho
+       fixo no topo (position: sticky), com a página passando por trás.
+       ========================================================= -->
+  <header>
+  <h1>Mateus Souza Marcondes</h1>
+  <p>Estudante de Tecnologia em Gestão da Informação</p>
+
+  <!-- NAVEGAÇÃO PRINCIPAL
+         aria-label="Principal" identifica este nav para leitores de tela
+         (útil se existirem outros navs, como o do rodapé). -->
+    <nav aria-label="Principal">
+      <!-- Botão do menu hambúrguer (só aparece no celular, com JS ativo).
+           aria-expanded: informa se o menu está aberto ou fechado.
+           aria-controls: indica qual elemento o botão controla.
+           WCAG 4.1.2 — Nome, função, valor. -->
+      <button type="button" class="menu-botao"
+              aria-expanded="false" aria-controls="menu-principal">Menu</button>
+
+      <ul id="menu-principal">
+        <!-- Links com texto descritivo (WCAG 2.4.4): evitamos "clique aqui".
+             aria-current="page" marca a página atual. -->
+        <li><a href="#sobre">Sobre mim</a></li>
+        <li><a href="#formacao">Formação</a></li>
+        <li><a href="#habilidades">Habilidades</a></li>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+
+    <!-- Alternador de tema. aria-pressed informa o estado ligado/desligado.
+         O texto do botão NÃO muda: só o estado é atualizado por js/tema.js. -->
+<!-- [ALTERADO] Antes havia só o botão de tema aqui.
+         O QUE MUDOU: o botão de tema e o novo botão "Acessibilidade" ficam
+         agrupados em <div class="acoes-cabecalho"> (o CSS posiciona o grupo).
+         O QUE FAZ O NOVO BOTÃO: abre o painel criado por js/acessibilidade.js.
+         aria-expanded/aria-controls/aria-haspopup são preenchidos pelo script.
+         Sem JavaScript o botão fica oculto pelo CSS (melhoria progressiva). -->
+    <div class="acoes-cabecalho">
+         <button type="button" id="botao-tema" aria-pressed="false">Tema escuro</button>
+         <button type="button" id="botao-acessibilidade">Acessibilidade</button>
+    </div>
+        </header>
+
+  <!-- =========================================================
+       CONTEÚDO PRINCIPAL
+       O id="conteudo-principal" é o destino do skip link.
+       Só pode haver UM <main> por página.
+       tabindex="-1" permite receber foco via skip link (sem entrar
+       na ordem do Tab).
+       ========================================================= -->
+  <main id="conteudo-principal" tabindex="-1">
+
+        <!-- ============================ SOBRE ============================
+         aria-labelledby liga a seção ao seu título (h2), dando um nome
+         à região para leitores de tela. -->
+    <section id="sobre" aria-labelledby="titulo-sobre">
+      <h2 id="titulo-sobre">Sobre mim</h2>
+
+      <!-- Imagem de perfil com alt descritivo (WCAG 1.1.1).
+           Troque img/perfil.jpg pela sua foto e descreva-a no alt.
+           Se a imagem fosse apenas decorativa, o correto seria alt="".
+           width/height evitam "saltos" no layout durante o carregamento. -->
+    <img src="img/perfil.jpeg" width="300" height="300" alt="Retrato de Mateus" />
+    <!-- [ALTERADO] O alt era um texto-modelo ("troque por..."), que o leitor de
+           tela leria literalmente. Agora tem o nome. Melhor ainda: descreva a
+           foto (ex.: "Gerson sorrindo, de camisa azul, em frente a uma lousa"). -->
+          <!-- class="texto-justificado": parágrafo justificado (definida em css/style.css). -->
+           <p class="texto-justificado">
+      Sou estudante do 2º período de Tecnologia em Gestão da Informação.
+      Tenho interesse em desenvolvimento web, organização da informação
+      e acessibilidade digital.
+      Trabalhar na área de Tecnologia da Informação e Comunicação 
+      sempre foi uma paixão, com amplo estudo e conhecimento em tecnologia, 
+      análise e manutenção de sistemas. Buscando planejar com conhecimento técnico, mas principalmente com 
+      visão nos negócios, com uma percepção e talento para me aproximar, conhecer e entender a equipe. 
+      Por que sucesso é trabalhar em EQUIPE. Seja em instituições empresariais ou na área da tecnologia, 
+      implementar melhorias focada em pessoas traz um excelente resultado. 
+      Gosto de articular ideias, planejar, criar, implantar e me comunicar. 
+      Pois estes servem para uma boa atuação em projetos, seguindo as práticas de qualidade e gestão, 
+      envolvendo o controle de demandas, definição de cronograma, análise de viabilidade, negociação de prazos, 
+      assegurando o cumprimento de prazos na instalação e qualidade requerida pela empresa. 
+    </p>
+    <!-- [NOVO] RESUMO EM LINGUAGEM SIMPLES (WCAG 3.1.5 — Nível de leitura, AAA)
+           O QUE FAZ: repete a ideia do texto acima com frases curtas e palavras
+           do dia a dia. Ajuda quem tem dislexia, deficiência intelectual,
+           aprende português como segunda língua ou lê pelo celular com pressa.
+           <details>/<summary> é recurso nativo do HTML: abre com clique, Enter
+           ou Espaço, sem JavaScript, e o leitor de tela anuncia "recolhido/expandido". -->
+      <details class="ajuda">
+        <summary>Resumo em linguagem simples</summary>
+        <p>
+          Estudante de Tecnologia em Gestão da Informação (2º período), focado em desenvolvimento web, acessibilidade digital e organização da informação.
+          Com base em análise de sistemas e gestão de projetos, unindo visão técnica e de negócios para planejar, desenvolver e entregar soluções digitais eficientes, sempre com foco nas pessoas e no trabalho em equipe.
+        </p>
+      </details>
+  </section>
+
+    <!-- ============================ FORMAÇÃO ============================ -->
+    <section id="formacao" aria-labelledby="titulo-formacao">
+      <h2 id="titulo-formacao">Formação</h2>
+
+          <!-- Tabela de dados (WCAG 1.3.1).
+           caption: título da tabela.
+           th scope="col": cabeçalho de coluna / th scope="row": cabeçalho de linha. -->
+      <table>
+        <caption>Formação acadêmica</caption>
+        <thead>
+          <tr>
+            <th scope="col">Curso</th>
+            <th scope="col">Instituição</th>
+            <th scope="col">Período</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Tecnologia em Gestão da Informação</th>
+            <td>Instituto Federal do Paraná</td>
+            <td>2026 — cursando</td>
+          </tr>
+          <tr>
+            <th scope="row">Ensino Médio</th>
+            <td>Colégio Estadual Mathias Jacomel</td>
+            <td>Concluído em 2024</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+  <!-- ============================ HABILIDADES ============================ -->
+  <section id="habilidades" aria-labelledby="titulo-habilidades">
+    <h2 id="titulo-habilidades">Habilidades</h2>
+
+    <!-- Lista não ordenada: a ordem não é relevante. O CSS a exibe
+           como "etiquetas" lado a lado. -->
+    <ul>
+      <li>HTML5 semântico</li>
+      <li>CSS3 (Flexbox, Grid)</li>
+      <li>JavaScript básico</li>
+      <li>Git e GitHub</li>
+      <li>Organização da informação</li>
+    </ul>
+    <!-- [NOVO] GLOSSÁRIO (WCAG 3.1.3 — Palavras incomuns; 3.1.4 — Abreviaturas)
+           O QUE FAZ: explica em português simples os termos técnicos da lista.
+           POR QUÊ <dl> e não title="" ou <abbr title>: dicas "title" só aparecem
+           com o mouse; não funcionam no celular nem no teclado. Uma lista de
+           definições (<dl>, <dt>, <dd>) é lida por todos. -->
+      <details class="ajuda">
+        <summary>Glossário: o que significam esses termos?</summary>
+        <dl>
+          <dt>HTML5 semântico</dt>
+          <dd>Linguagem que monta a estrutura de uma página. "Semântico" quer dizer usar a etiqueta certa para cada parte (título, menu, parágrafo). Isso ajuda os leitores de tela.</dd>
+          <dt>CSS3 (Flexbox, Grid)</dt>
+          <dd>Linguagem que cuida da aparência: cores, tamanhos e posição das coisas. Flexbox e Grid são formas de organizar o layout.</dd>
+          <dt>JavaScript</dt>
+          <dd>Linguagem que dá ações à página, como abrir o menu, trocar o tema e conferir o formulário.</dd>
+          <dt>Git e GitHub</dt>
+          <dd>O Git guarda o histórico de mudanças de um projeto. O GitHub é o site onde esse histórico fica salvo e publicado.</dd>
+          <dt>Organização da informação</dt>
+          <dd>Arrumar textos e dados para que as pessoas achem o que precisam com facilidade.</dd>
+          <dt>WCAG</dt>
+          <dd>Regras internacionais que ensinam a fazer sites que todas as pessoas conseguem usar.</dd>
+          <dt>Daltonismo</dt>
+          <dd>Dificuldade de ver certas cores, como vermelho e verde. Use o botão "Acessibilidade" no topo da página para trocar as cores deste site.</dd>
+        </dl>
+      </details>
+  </section>
+
+    <!-- ============================ PROJETOS (RESUMO) ============================ -->
+    <section id="projetos" aria-labelledby="titulo-projetos">
+      <h2 id="titulo-projetos">Projetos</h2>
+
+      <!-- <article> para cada projeto: conteúdo independente, que faria
+           sentido fora de contexto. O CSS o exibe como um "card". -->
+      <article>
+        <h3>Portfólio Acessível</h3>
+        <p class="texto-justificado">
+          Site pessoal construído com HTML semântico, CSS responsivo
+          e JavaScript, seguindo a WCAG 2.2 nível AA.
+        </p>
+        <!-- Link descritivo: o leitor de tela entende o destino fora de contexto. -->
+        <a href="projetos.html">Ver todos os projetos</a>
+      </article>
+    </section>
+
+    <!-- ============================ CONTATO ============================ -->
+    <section id="contato" aria-labelledby="titulo-contato">
+      <h2 id="titulo-contato">Contato</h2>
+      <p class="texto-justificado">
+        Você pode falar comigo pelo e-mail
+        <a href="mailto:mateus.soumarcondes@gmail.com">mateus.soumarcondes@gmail.com</a>
+        ou pelo LinkedIn:
+                <!-- target="_blank" abre em nova aba; rel="noopener noreferrer" evita
+             riscos de segurança. O texto avisa que abre em nova aba (WCAG 3.2.5). -->
+        <a href="https://www.linkedin.com/in/mateus-souza-marcondes" target="_blank" rel="noopener noreferrer">
+          Perfil no LinkedIn (abre em nova aba)
+        </a>.
+      </p>
+      <!-- FORMULÁRIO DE CONTATO
+           novalidate é adicionado por js/formulario.js para usar mensagens
+           próprias e acessíveis. action="#" porque não há servidor: o envio
+           é apenas uma simulação. -->
+      <form id="form-contato" action="#" method="post">
+        <!-- [NOVO] INSTRUÇÃO ANTES DO FORMULÁRIO (WCAG 3.3.2 — Rótulos ou instruções)
+             O QUE FAZ: avisa, em texto, quais campos são obrigatórios. Antes, o
+             único sinal era o atributo "required", invisível para quem enxerga. -->
+        <p>Os campos marcados com <strong>(obrigatório)</strong> precisam ser preenchidos.</p>
+        <!-- Todo campo tem <label for> ligado ao id do campo (WCAG 3.3.2 e 4.1.2).
+             autocomplete ajuda o preenchimento automático (WCAG 1.3.5).
+             required marca o campo como obrigatório. -->
+        <label for="nome">Nome completo (obrigatório)</label>
+        <input type="text" id="nome" name="nome" autocomplete="name" required />
+
+        <label for="email">E-mail (obrigatório)</label>
+        <input type="email" id="email" name="email" autocomplete="email" required />
+
+        <!-- fieldset + legend agrupam opções relacionadas com um título. -->
+        <fieldset>
+          <legend>Como prefere ser respondido?</legend>
+          <input type="radio" id="resp-email" name="resposta" value="email" checked />
+          <label for="resp-email">Por e-mail</label>
+          <input type="radio" id="resp-tel" name="resposta" value="telefone" />
+          <label for="resp-tel">Por telefone</label>
+        </fieldset>
+
+        <label for="mensagem">Mensagem (obrigatório)</label>
+        <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+
+        <button type="submit">Enviar mensagem</button>
+
+        <!-- Região de status: o leitor de tela anuncia o texto quando ele muda
+             (sucesso ou resumo de erros). WCAG 4.1.3 — Mensagens de status. -->
+        <p id="resumo-form" role="status"></p>
+      </form>
+  </section>
+
+</main>
+
+<!--
+======================================================================
+RODAPÉ
+Informação secundária: autoria, ano, contato rápido.
+======================================================================
+-->
+<footer>
+  <p>&copy; 2026 Mateus Souza Marcondes - Projeto acadêmico.</p>
+  <p>Feito com HTML, CSS, JavaScript e foco em acessibilidade.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,1035 @@
+/* ==========================================================================
+   STYLE.CSS  |  Folha de estilo única do portfólio
+   Reúne, nesta ordem (do mais geral ao mais específico, pois a cascata dá
+   prioridade ao que vem depois):
+
+     1. RESET        neutraliza diferenças entre navegadores
+     2. VARIÁVEIS    cores, fontes, espaços e temas claro/escuro
+     3. BASE         texto, títulos, links, listas, foco e skip link
+     4. LAYOUT       cabeçalho, grids e responsividade (mobile-first)
+     5. COMPONENTES  menu, cards, tabela, formulário, botões e estados
+     6. ACESSIBILIDADE ESTENDIDA  [NOVO] daltonismo, alto contraste, tamanho
+                     do texto, dislexia e painel de opções (js/acessibilidade.js)
+
+   Para mudar a identidade visual, altere apenas a seção 2 (VARIÁVEIS).
+   As paletas para daltonismo (seção 6) são alternativas: ao mudar as cores
+   da seção 2, confira se ainda combinam com elas.
+   Procure pelos banners "SEÇÃO n" para navegar pelo arquivo.
+   ========================================================================== */
+
+
+/*****************************************************************************
+ * SEÇÃO 1  |  RESET: neutraliza diferenças entre navegadores
+ * (conteúdo do antigo reset.css)
+ *****************************************************************************/
+
+/* ==========================================================================
+   RESET.CSS  |  Primeiro arquivo a ser carregado
+   Objetivo: remover diferenças de estilo padrão entre navegadores e criar
+   uma base previsível. Não deixa nada "feio": só neutraliza.
+   ========================================================================== */
+
+/* box-sizing: border-box faz padding e borda ficarem DENTRO da largura
+   declarada. Sem isso, width: 100% + padding estoura a tela (WCAG 1.4.10). */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Remove margens padrão; o espaçamento será definido por nós, com variáveis. */
+body, h1, h2, h3, h4, p, ul, ol, figure, fieldset, legend {
+  margin: 0;
+}
+
+/* Listas: padding zerado. Cada lista receberá o estilo certo em base.css. */
+ul, ol {
+  padding: 0;
+}
+
+/* Imagens nunca ultrapassam o contêiner e mantêm a proporção (WCAG 1.4.10). */
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Campos de formulário herdam a fonte da página. Por padrão o navegador
+   usa uma fonte menor e diferente, o que prejudica a leitura. */
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+/* Evita que o usuário redimensione o textarea para fora da página. */
+textarea {
+  resize: vertical;
+}
+
+
+/*****************************************************************************
+ * SEÇÃO 2  |  VARIÁVEIS: cores, fontes, espaços e temas claro/escuro
+ * (conteúdo do antigo variaveis.css)
+ *****************************************************************************/
+
+/* ==========================================================================
+   VARIAVEIS.CSS  |  Segundo arquivo
+   Todas as cores, fontes e espaços do site ficam aqui. Para mudar a
+   identidade visual, basta alterar este arquivo.
+   Uso nos outros arquivos:  color: var(--cor-texto);
+   ========================================================================== */
+
+:root {
+  /* Informa ao navegador que a página suporta tema claro e escuro.
+     Assim, barras de rolagem e campos nativos também se adaptam. */
+  color-scheme: light dark;
+
+  /* ---------- CORES (tema claro) ----------
+     Contrastes medidos com WebAIM (WCAG 1.4.3 exige 4,5:1 para texto):
+     texto #1a1a1a / fundo #fff ........ 17,4:1
+     primaria #1f3a5f / fundo #fff ..... 11,5:1
+     destaque #0b6e4f / fundo #fff .....  6,3:1
+     borda #767676 / fundo #fff ........  4,5:1 (componentes pedem 3:1) */
+  --cor-fundo: #ffffff;
+  --cor-texto: #1a1a1a;
+  --cor-primaria: #1f3a5f;      /* títulos, links, botões */
+  --cor-destaque: #0b6e4f;      /* foco, hover, realces */
+  --cor-borda: #767676;         /* bordas de campos, cards e tabelas */
+  --cor-superficie: #e8eef6;    /* fundo de cards, cabeçalho de tabela */
+  --cor-texto-botao: #ffffff;   /* texto sobre fundo de botão */
+  --cor-link-visitado: #5b2a86;
+  --cor-erro: #b91c1c;          /* mensagens e bordas de erro (contraste 6,5:1) */
+
+  /* ---------- TIPOGRAFIA ----------
+     Fontes do sistema: carregam rápido e são familiares ao usuário. */
+  --fonte-base: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --tamanho-base: 1rem;         /* 16px, ajustável pelo usuário (WCAG 1.4.4) */
+  --altura-linha: 1.5;          /* entrelinha confortável (WCAG 1.4.12) */
+
+  /* ---------- ESPAÇOS (escala consistente) ---------- */
+  --espaco-xs: 0.25rem;
+  --espaco-s: 0.5rem;
+  --espaco-m: 1rem;
+  --espaco-l: 2rem;
+  --espaco-xl: 3rem;
+
+  /* ---------- FORMAS E MEDIDAS ---------- */
+  --raio: 0.5rem;               /* cantos arredondados */
+  --largura-maxima: 60rem;      /* largura máxima de leitura */
+  --alvo-minimo: 2.75rem;       /* 44px: área de clique (WCAG 2.5.8) */
+  --espessura-foco: 3px;
+}
+
+/* ---------- TEMA ESCURO ----------
+   Ativado automaticamente se o sistema do usuário estiver no modo escuro.
+   Só as variáveis mudam; o resto do CSS continua igual. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --cor-fundo: #0f172a;
+    --cor-texto: #e5e7eb;
+    --cor-primaria: #93c5fd;
+    --cor-destaque: #6ee7b7;
+    --cor-borda: #94a3b8;
+    --cor-superficie: #1e293b;
+    --cor-texto-botao: #0f172a;
+    --cor-link-visitado: #c4b5fd;
+    --cor-erro: #fca5a5;
+  }
+}
+
+/* ---------- TROCA MANUAL DE TEMA (Encontro 7) ----------
+   O botão "Tema escuro" grava data-tema="claro" ou "escuro" no <html> (js/tema.js).
+   Estas regras têm prioridade sobre a preferência automática do sistema acima. */
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+  --cor-fundo: #0f172a;
+  --cor-texto: #e5e7eb;
+  --cor-primaria: #93c5fd;
+  --cor-destaque: #6ee7b7;
+  --cor-borda: #94a3b8;
+  --cor-superficie: #1e293b;
+  --cor-texto-botao: #0f172a;
+  --cor-link-visitado: #c4b5fd;
+  --cor-erro: #fca5a5;
+}
+:root[data-tema="claro"] {
+  color-scheme: light;
+  --cor-fundo: #ffffff;
+  --cor-texto: #1a1a1a;
+  --cor-primaria: #1f3a5f;
+  --cor-destaque: #0b6e4f;
+  --cor-borda: #767676;
+  --cor-superficie: #e8eef6;
+  --cor-texto-botao: #ffffff;
+  --cor-link-visitado: #5b2a86;
+  --cor-erro: #b91c1c;
+}
+
+
+/*****************************************************************************
+ * SEÇÃO 3  |  BASE: texto, títulos, links, listas, foco e skip link
+ * (conteúdo do antigo base.css)
+ *****************************************************************************/
+
+/* ==========================================================================
+   BASE.CSS  |  Terceiro arquivo
+   Estilo geral dos elementos HTML: texto, títulos, links, listas, foco e
+   skip link. Não usa classes: funciona direto no HTML dos Encontros 1 a 3.
+   ========================================================================== */
+
+/* ---------- PÁGINA ---------- */
+body {
+  font-family: var(--fonte-base);
+  font-size: var(--tamanho-base);
+  line-height: var(--altura-linha);
+  color: var(--cor-texto);
+  background: var(--cor-fundo);
+
+  /* Corpo em coluna: o <main> cresce (flex: 1) e empurra o rodapé para o fim
+     da tela mesmo em páginas curtas. A largura máxima de leitura agora fica no
+     <main> (layout.css), para que cabeçalho e rodapé ocupem a tela toda. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;       /* altura real em celulares (barra do navegador) */
+  margin: 0;
+}
+
+/* ---------- TÍTULOS ----------
+   Tamanhos em rem: acompanham o ajuste de fonte do navegador (WCAG 1.4.4).
+   A hierarquia visual segue a hierarquia do HTML (h1 > h2 > h3). */
+h1 { font-size: 2rem;    line-height: 1.2; color: var(--cor-primaria); }
+h2 { font-size: 1.5rem;  line-height: 1.3; color: var(--cor-primaria); margin-bottom: var(--espaco-m); }
+h3 { font-size: 1.25rem; line-height: 1.3; }
+
+/* ---------- PARÁGRAFOS E TEXTO ---------- */
+p + p { margin-top: var(--espaco-s); }
+
+/* ---------- TEXTO JUSTIFICADO (classe .texto-justificado) ----------
+   Use em parágrafos que ocupam mais de uma linha: class="texto-justificado".
+   - text-align: justify  alinha as duas margens, como em livros e jornais.
+   - hyphens: auto        permite separar palavras no fim da linha (usa o
+                          idioma lang="pt-BR" da página) e evita grandes
+                          "buracos" entre as palavras.
+   - text-align-last      mantém a última linha alinhada à esquerda.
+   Acessibilidade: o texto justificado pode dificultar a leitura de pessoas
+   com dislexia (WCAG 1.4.8, nível AAA). Por isso a classe é opcional e fica
+   só nos parágrafos longos. Para desligar em telas pequenas, envolva a regra
+   em @media (min-width: 600px) { ... }. */
+.texto-justificado {
+  text-align: justify;
+  text-justify: inter-word;
+  text-align-last: left;
+  -webkit-hyphens: auto;   /* Safari */
+  hyphens: auto;
+}
+strong { font-weight: 700; }
+
+/* ---------- LINKS ----------
+   Sublinhado sempre visível: o link não pode ser identificado só pela cor
+   (WCAG 1.4.1). Visitados ganham outra cor. */
+a {
+  color: var(--cor-primaria);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+a:visited { color: var(--cor-link-visitado); }
+a:hover { color: var(--cor-destaque); text-decoration-thickness: 2px; }
+
+/* ---------- LISTAS ---------- */
+ul, ol { padding-left: var(--espaco-l); }  /* recua os marcadores */
+li + li { margin-top: var(--espaco-xs); }
+
+/* ---------- FOCO VISÍVEL (WCAG 2.4.7) ----------
+   Quem navega por teclado precisa ver onde está. :focus-visible aparece só
+   no teclado, não no clique do mouse. NUNCA use "outline: none" sem
+   substituir por outro indicador. */
+:focus-visible {
+  outline: var(--espessura-foco) solid var(--cor-destaque);
+  outline-offset: 3px;
+}
+
+/* ---------- SKIP LINK (WCAG 2.4.1) ----------
+   Fica fora da tela e aparece ao receber foco (primeiro Tab da página). */
+.skip-link {
+  position: absolute;
+  left: -999px;            /* fora da tela, mas ainda focável */
+  top: 0;
+}
+.skip-link:focus {
+  left: var(--espaco-m);
+  top: var(--espaco-m);
+  z-index: 30;             /* acima do cabeçalho e do rodapé fixos (z-index 20) */
+  padding: var(--espaco-s) var(--espaco-m);
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  border: 2px solid var(--cor-destaque);
+  border-radius: var(--raio);
+}
+
+/* ---------- ALVO DE SALTO ----------
+   O <main> recebe foco via skip link; o contorno não é necessário nele. */
+main:focus { outline: none; }
+
+/* Com cabeçalho e rodapé fixos, é preciso reservar espaço na rolagem:
+   - scroll-padding-top: links do menu (#sobre etc.) não ficam escondidos
+     atrás do cabeçalho;
+   - scroll-padding-bottom: o campo focado pelo Tab não fica atrás do rodapé
+   (WCAG 2.4.11 — Foco não obscurecido).
+   Valores em rem, que acompanham o zoom do usuário. */
+html {
+  scroll-padding-top: 9rem;
+  scroll-padding-bottom: 5rem;
+}
+@media (min-width: 900px) {
+  html { scroll-padding-top: 7rem; }
+}
+
+
+/*****************************************************************************
+ * SEÇÃO 4  |  LAYOUT: cabeçalho, grids e responsividade (mobile-first)
+ * (conteúdo do antigo layout.css)
+ *****************************************************************************/
+
+/* ==========================================================================
+   LAYOUT.CSS  |  Quarto arquivo
+   Organização das áreas da página (header, nav, main, seções, footer).
+   Abordagem MOBILE-FIRST: as regras fora das media queries valem para o
+   celular; as media queries (min-width) acrescentam ajustes para telas
+   maiores. Isso evita rolagem horizontal em 320px (WCAG 1.4.10).
+   ========================================================================== */
+
+/* ---------- CABEÇALHO ----------
+   Usa "áreas" do Grid para posicionar cada elemento sem precisar de wrappers.
+   Celular: tudo empilhado (nome, cargo, menu, botão de tema). */
+header {
+  /* FIXO NO TOPO: position: sticky + top: 0 mantém o cabeçalho sempre visível
+     enquanto a página rola POR TRÁS dele. (sticky, ao contrário de fixed,
+     continua no fluxo da página: não cobre o conteúdo inicial e dispensa
+     compensações de espaço.) */
+  position: sticky;
+  top: 0;
+  z-index: 20;                          /* acima do conteúdo que passa por trás */
+  background: var(--cor-fundo);         /* fundo OPACO: garante o contraste do texto */
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.15);
+
+  display: grid;
+  gap: 0 var(--espaco-m);
+  align-items: start;
+  grid-template-columns: 1fr auto;
+  /* Celular: nome e cargo em linhas próprias; menu e tema na linha de baixo. */
+  grid-template-areas:
+    "nome nome"
+    "cargo cargo"
+    "menu tema";
+
+  /* Padding lateral: alinha o conteúdo à coluna central de leitura (60rem)
+     enquanto o fundo do cabeçalho ocupa a largura toda da tela (o + espaço-m
+     alinha com o padding do <main>). */
+  padding: var(--espaco-s) max(var(--espaco-m), calc((100% - var(--largura-maxima)) / 2 + var(--espaco-m)));
+  border-bottom: 2px solid var(--cor-borda);
+
+  /* Se o menu aberto for alto, o próprio cabeçalho rola (não cobre a página). */
+  max-height: 70vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+header h1 { grid-area: nome; font-size: 1.5rem; }   /* título compacto */
+header p { grid-area: cargo; font-size: 0.9375rem; }
+header nav { grid-area: menu; }
+/* [ALTERADO] Antes: #botao-tema { grid-area: tema; justify-self: end; }
+   O QUE MUDOU: agora "Tema escuro" e "Acessibilidade" ficam juntos dentro de
+   <div class="acoes-cabecalho">, e é esse grupo que ocupa a área "tema".
+   POR QUÊ: o cabeçalho ganhou um segundo botão. O flex-wrap faz os botões
+   quebrarem de linha em telas estreitas (320px), sem rolagem horizontal
+   (WCAG 1.4.10). */
+.acoes-cabecalho {
+  grid-area: tema;
+  justify-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--espaco-s);
+}
+.acoes-cabecalho button { padding-inline: var(--espaco-m); }
+
+/* ---------- NAVEGAÇÃO PRINCIPAL (Flexbox) ---------- */
+nav ul {
+  display: flex;
+  flex-wrap: wrap;                     /* quebra de linha se faltar espaço */
+  gap: var(--espaco-s) var(--espaco-m);
+  list-style: none;                    /* menu não precisa de marcadores */
+  padding: 0;
+}
+nav li + li { margin-top: 0; }
+
+/* ---------- CONTEÚDO PRINCIPAL ----------
+   Centraliza a coluna de leitura (limite de 60rem). flex: 1 faz o <main>
+   ocupar todo o espaço livre entre cabeçalho e rodapé. */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--largura-maxima);
+  margin-inline: auto;
+  padding: var(--espaco-m);
+}
+
+/* ---------- ÁREAS PRINCIPAIS ---------- */
+main section,
+main > h2 {
+  margin-top: var(--espaco-xl);        /* respiro entre as seções */
+}
+
+/* ---------- SOBRE MIM ----------
+   Celular: foto e texto empilhados.
+   (A coluna da foto aparece em telas maiores, abaixo.) */
+#sobre {
+  display: grid;
+  gap: var(--espaco-m);
+}
+#sobre h2 { grid-column: 1 / -1; margin-bottom: 0; }  /* título ocupa a linha toda */
+#sobre img {
+  width: 11rem;
+  height: 11rem;
+  object-fit: cover;                   /* recorta sem deformar */
+  border-radius: 50%;                  /* foto circular */
+  border: 3px solid var(--cor-primaria);
+}
+
+/* ---------- FORMAÇÃO ---------- */
+#formacao li { margin-top: var(--espaco-s); }
+
+/* ---------- HABILIDADES (lista em linha, estilo "etiquetas") ---------- */
+#habilidades ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-s);
+  list-style: none;
+  padding: 0;
+}
+#habilidades li + li { margin-top: 0; }
+
+/* ---------- PROJETOS (Grid de cards) ----------
+   Funciona com um ou vários <article> dentro da seção. Em projetos.html,
+   use <section id="lista-projetos"> envolvendo os articles. */
+#projetos,
+#lista-projetos,
+#lista-projetos-cards {
+  display: grid;
+  gap: var(--espaco-m);
+  grid-template-columns: 1fr;          /* celular: 1 coluna */
+}
+#projetos > h2,
+#lista-projetos > h2 { grid-column: 1 / -1; margin-bottom: 0; }
+
+/* ---------- FORMULÁRIO DE CONTATO ---------- */
+form {
+  display: grid;
+  gap: var(--espaco-s);
+  max-width: 40rem;
+}
+
+/* ---------- RODAPÉ ---------- */
+footer {
+  /* FIXO NA BASE: sticky + bottom: 0 mantém o rodapé visível na parte de baixo
+     da tela, com a página passando por trás. Ao fim da página ele fica no
+     seu lugar natural. */
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  background: var(--cor-fundo);          /* fundo opaco */
+  box-shadow: 0 -2px 6px rgb(0 0 0 / 0.15);
+
+  padding: var(--espaco-s) max(var(--espaco-m), calc((100% - var(--largura-maxima)) / 2 + var(--espaco-m)));
+  border-top: 2px solid var(--cor-borda);
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+footer p + p { margin-top: 0; }
+
+/* Telas MUITO baixas (celular deitado ou zoom de 400%): cabeçalho e rodapé
+   fixos ocupariam a tela inteira e esconderiam o conteúdo (WCAG 1.4.10).
+   Nesses casos eles voltam a rolar junto com a página. */
+@media (max-height: 30rem) {
+  header,
+  footer {
+    position: static;
+    max-height: none;
+    box-shadow: none;
+  }
+}
+
+/* ==========================================================================
+   TELAS MAIORES
+   ========================================================================== */
+
+/* A partir de 600px (tablet): foto ao lado do texto e cards em 2 colunas. */
+@media (min-width: 600px) {
+  #sobre { grid-template-columns: 10rem 1fr; align-items: start; }
+  #projetos,
+  #lista-projetos,
+#lista-projetos-cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* A partir de 900px (desktop): menu na mesma linha do nome e 3 colunas. */
+@media (min-width: 900px) {
+  header {
+    grid-template-areas:
+      "nome menu"
+      "cargo tema";
+    align-items: center;
+  }
+  header h1 { font-size: 1.75rem; }
+  #projetos,
+  #lista-projetos,
+#lista-projetos-cards { grid-template-columns: repeat(3, 1fr); }
+}
+
+
+/*****************************************************************************
+ * SEÇÃO 5  |  COMPONENTES: menu, cards, tabela, formulário, botões e estados
+ * (conteúdo do antigo componentes.css)
+ *****************************************************************************/
+
+/* ==========================================================================
+   COMPONENTES.CSS  |  Quinto e último arquivo
+   Partes reutilizáveis: links do menu, cards, etiquetas, tabela,
+   formulário e botão.
+   ========================================================================== */
+
+/* ---------- LINKS DO MENU ----------
+   Área clicável de no mínimo 44px de altura (WCAG 2.5.8). */
+nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--alvo-minimo);
+  padding-inline: var(--espaco-s);
+}
+/* Página atual destacada com negrito e sublinhado grosso: não depende só da
+   cor (WCAG 1.4.1). Use aria-current="page" no link da página aberta. */
+nav a[aria-current="page"] {
+  font-weight: 700;
+  text-decoration-thickness: 3px;
+}
+
+/* ---------- CARD (cada <article> de projeto) ---------- */
+article {
+  display: flex;
+  flex-direction: column;              /* título, texto e link empilhados */
+  align-items: flex-start;
+  gap: var(--espaco-s);
+  padding: var(--espaco-m);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);  /* borda ajuda a identificar o card */
+  border-radius: var(--raio);
+}
+
+/* ---------- ETIQUETAS DE HABILIDADE ---------- */
+#habilidades li {
+  padding: var(--espaco-xs) var(--espaco-m);
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 999px;                /* formato de pílula */
+}
+
+/* ---------- TABELA DE FORMAÇÃO (Encontro 3) ---------- */
+table {
+  width: 100%;
+  border-collapse: collapse;           /* bordas únicas entre as células */
+}
+caption {
+  text-align: left;                    /* legenda da tabela */
+  font-weight: 600;
+  padding-bottom: var(--espaco-s);
+}
+th,
+td {
+  padding: var(--espaco-s);
+  border: 1px solid var(--cor-borda);
+  text-align: left;
+  overflow-wrap: anywhere;             /* quebra palavras longas em telas de 320px */
+}
+thead th {
+  background: var(--cor-superficie);   /* cabeçalho de colunas destacado */
+}
+tbody th {
+  font-weight: 600;                    /* cabeçalho de linha (th scope="row") */
+}
+
+/* Opcional: envolva a <table> em <div class="tabela-rolavel"> se tiver muitas
+   colunas. A rolagem fica só dentro da tabela, não na página inteira. */
+.tabela-rolavel {
+  overflow-x: auto;
+}
+
+/* ---------- FORMULÁRIO (Encontro 3) ---------- */
+label {
+  font-weight: 600;                    /* rótulo sempre visível (WCAG 3.3.2) */
+  margin-top: var(--espaco-s);
+}
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea {
+  width: 100%;
+  min-height: var(--alvo-minimo);
+  padding: var(--espaco-s);
+  background: var(--cor-fundo);
+  border: 2px solid var(--cor-borda);  /* contraste de 3:1 (WCAG 1.4.11) */
+  border-radius: var(--raio);
+}
+
+/* Grupo de opções (fieldset + legend) */
+fieldset {
+  padding: var(--espaco-s) var(--espaco-m) var(--espaco-m);
+  border: 2px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+legend {
+  padding-inline: var(--espaco-s);
+  font-weight: 600;
+}
+/* Rótulos dos botões de opção ficam na mesma linha do campo. */
+fieldset label {
+  display: inline-block;
+  font-weight: 400;
+  margin-right: var(--espaco-m);
+}
+input[type="radio"],
+input[type="checkbox"] {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--cor-primaria);
+}
+
+/* Campos inválidos recebem borda de destaque (a mensagem de erro em texto
+   vem com o JavaScript do Encontro 8, para não depender só da cor). */
+/* [ALTERADO] Antes: border-color: #b91c1c (vermelho fixo no código).
+   O QUE MUDOU: agora usa var(--cor-erro).
+   POR QUÊ: com a cor "presa" aqui, as paletas para daltonismo e alto contraste
+   (seção 6) não conseguiriam trocá-la. Variável = cor que se adapta. */
+input:user-invalid,
+textarea:user-invalid {
+  border-color: var(--cor-erro);
+  border-width: 3px;
+}
+
+/* ---------- BOTÃO ---------- */
+button,
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--alvo-minimo);      /* 44px */
+  min-width: var(--alvo-minimo);
+  padding: var(--espaco-s) var(--espaco-l);
+  background: var(--cor-primaria);
+  color: var(--cor-texto-botao);
+  border: 2px solid var(--cor-primaria);
+  border-radius: var(--raio);
+  font-weight: 600;
+  text-decoration: none;               /* .botao pode ser aplicado a links */
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+button:hover,
+.botao:hover {
+  background: var(--cor-destaque);
+  border-color: var(--cor-destaque);
+  color: var(--cor-texto-botao);
+}
+button:active,
+.botao:active {
+  transform: translateY(1px);          /* feedback ao clicar */
+}
+button:disabled,
+.botao[aria-disabled="true"] {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+/* O foco visível dos botões vem de base.css (:focus-visible). */
+
+/* ---------- MOVIMENTO REDUZIDO (WCAG 2.3.3) ----------
+   Se o usuário pediu menos animação no sistema, desligamos as transições. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   INTERATIVIDADE (Encontros 7 e 8)
+   Estilos do menu hambúrguer, botões liga/desliga, filtros e erros.
+   ========================================================================== */
+
+/* ---------- TEXTO SÓ PARA LEITORES DE TELA ----------
+   Usado na região aria-live do filtro: invisível, mas lida pelo leitor. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- MENU HAMBÚRGUER ----------
+   Melhoria progressiva: o botão fica escondido por padrão. Só aparece no
+   celular E quando o JavaScript está ativo (classe "js" no <html>, criada
+   em js/menu.js). Sem JavaScript, o menu comum continua visível. */
+.menu-botao { display: none; }
+
+@media (max-width: 599px) {
+  .js .menu-botao { display: inline-flex; }
+  .js nav ul { display: none; }                                  /* menu fechado */
+  .js nav ul.aberto { display: flex; flex-direction: column; }   /* menu aberto */
+}
+
+/* ---------- BOTÕES LIGA/DESLIGA (tema e filtros) ----------
+   O estado "pressionado" ganha um ✓: a informação não depende só da cor
+   (WCAG 1.4.1). */
+button[aria-pressed="true"]::before { content: "\2713\00a0"; }
+button[aria-pressed="true"] {
+  background: var(--cor-destaque);
+  border-color: var(--cor-destaque);
+}
+
+/* ---------- FILTROS DE PROJETOS ---------- */
+#filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espaco-s);
+  margin-bottom: var(--espaco-m);
+}
+
+/* ---------- ERROS DO FORMULÁRIO (js/formulario.js) ----------
+   O prefixo "Erro:" garante que a informação não dependa só da cor. */
+.erro {
+  color: var(--cor-erro);
+  font-weight: 600;
+}
+.erro::before { content: "Erro: "; }
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: var(--cor-erro);
+  border-width: 3px;
+}
+
+/* Mensagem de status do formulário (sucesso ou resumo de erros). */
+#resumo-form {
+  margin-top: var(--espaco-s);
+  font-weight: 600;
+}
+
+
+/*****************************************************************************
+ * SEÇÃO 6  |  ACESSIBILIDADE ESTENDIDA  [NOVA SEÇÃO]
+ * Funciona junto com js/acessibilidade.js.
+ *
+ * COMO FUNCIONA: o JavaScript grava etiquetas no <html>, como
+ *   <html data-cor="vermelho-verde" data-tamanho="125" data-dislexia="true">
+ * e as regras abaixo reagem a elas. Esta seção vem por ÚLTIMO e usa seletores
+ * mais específicos que os temas da seção 2, por isso vence a cascata.
+ * Cada paleta é definida para o tema claro E para o escuro, pois a pessoa
+ * pode combinar "Tema escuro" com qualquer opção de cor.
+ *****************************************************************************/
+
+/* ==========================================================================
+   6.1  PALETAS PARA DALTONISMO E ALTO CONTRASTE
+   Só mudam as VARIÁVEIS de cor: o resto do CSS continua igual.
+   Todos os pares texto/fundo foram escolhidos para manter contraste mínimo
+   de 4,5:1 (WCAG 1.4.3). Confira de novo ao alterar qualquer cor (WebAIM).
+
+   Regra de ouro: NUNCA depender só da cor. O site já usa ✓ nos botões
+   ligados, "Erro:" antes das mensagens e sublinhado nos links (WCAG 1.4.1).
+   As paletas abaixo são um reforço, não a única proteção.
+   ========================================================================== */
+
+/* ---------- VERMELHO-VERDE (protanopia e deuteranopia) ----------
+   O QUE FAZ: tira o verde (--cor-destaque) e o vermelho (--cor-erro) que
+   essas pessoas confundem e usa azul + laranja, par recomendado pela
+   paleta Okabe-Ito, desenhada para daltonismo.
+   Também troca o roxo dos links visitados (parecido com azul para elas)
+   por um marrom. */
+:root[data-cor="vermelho-verde"][data-tema="claro"] {
+  --cor-primaria: #00467f;        /* azul escuro        9,6:1 sobre branco */
+  --cor-destaque: #a34700;        /* laranja queimado   6,1:1 sobre branco */
+  --cor-superficie: #e6eff8;
+  --cor-link-visitado: #7a3e00;   /* marrom             8,3:1 sobre branco */
+  --cor-erro: #9d2600;            /* vermelho-alaranjado 7,7:1 sobre branco */
+}
+:root[data-cor="vermelho-verde"][data-tema="escuro"] {
+  --cor-primaria: #56b4e9;        /* azul-céu           7,7:1 sobre o fundo */
+  --cor-destaque: #e69f00;        /* laranja            7,9:1 sobre o fundo */
+  --cor-link-visitado: #f2c98a;
+  --cor-erro: #ff9e80;
+}
+
+/* ---------- AZUL-AMARELO (tritanopia, mais rara) ----------
+   O QUE FAZ: evita azul e amarelo e usa vinho (primária) e verde-azulado
+   (destaque), que continuam distintos para quem tem tritanopia. */
+:root[data-cor="azul-amarelo"][data-tema="claro"] {
+  --cor-primaria: #8b1a3a;        /* vinho              9,1:1 sobre branco */
+  --cor-destaque: #006d77;        /* verde-azulado      6,1:1 sobre branco */
+  --cor-superficie: #f5eaee;
+  --cor-link-visitado: #00525a;
+  --cor-erro: #b3261e;            /*                    6,5:1 sobre branco */
+}
+:root[data-cor="azul-amarelo"][data-tema="escuro"] {
+  --cor-primaria: #ff9db8;        /* rosa claro */
+  --cor-destaque: #4fd1d9;        /* ciano */
+  --cor-link-visitado: #cfd8dc;
+  --cor-erro: #ff8a80;
+}
+
+/* ---------- MONOCROMÁTICO (acromatopsia ou preferência) ----------
+   O QUE FAZ: só tons de cinza; a diferença entre elementos vem de
+   LUMINOSIDADE, de bordas e dos símbolos (✓, "Erro:"), nunca de matiz. */
+:root[data-cor="monocromatico"][data-tema="claro"] {
+  --cor-texto: #111111;
+  --cor-primaria: #4d4d4d;        /* 8,5:1 sobre branco */
+  --cor-destaque: #000000;
+  --cor-superficie: #ececec;
+  --cor-link-visitado: #666666;   /* 5,7:1 sobre branco */
+  --cor-erro: #000000;
+}
+:root[data-cor="monocromatico"][data-tema="escuro"] {
+  --cor-fundo: #111111;
+  --cor-texto: #eeeeee;
+  --cor-primaria: #cfcfcf;
+  --cor-destaque: #ffffff;
+  --cor-borda: #aaaaaa;
+  --cor-superficie: #222222;
+  --cor-texto-botao: #111111;
+  --cor-link-visitado: #bbbbbb;
+  --cor-erro: #ffffff;
+}
+/* Fotos também em cinza, para o modo ser coerente. */
+:root[data-cor="monocromatico"] img { filter: grayscale(1); }
+
+/* ---------- ALTO CONTRASTE ----------
+   O QUE FAZ: máxima diferença entre texto e fundo (21:1, o maior valor
+   possível, nos dois temas), bordas fortes e sem cinzas. Ajuda baixa visão e uso
+   sob sol forte. Ativado sozinho se o sistema pedir (prefers-contrast). */
+:root[data-cor="contraste"][data-tema="claro"] {
+  --cor-fundo: #ffffff;
+  --cor-texto: #000000;
+  --cor-primaria: #00007a;
+  --cor-destaque: #7a0000;
+  --cor-borda: #000000;
+  --cor-superficie: #ffffff;
+  --cor-texto-botao: #ffffff;
+  --cor-link-visitado: #4a0072;
+  --cor-erro: #8a0000;
+}
+:root[data-cor="contraste"][data-tema="escuro"] {
+  --cor-fundo: #000000;
+  --cor-texto: #ffffff;
+  --cor-primaria: #ffff00;        /* amarelo sobre preto: 19,6:1 */
+  --cor-destaque: #00ffff;        /* ciano sobre preto: 16,7:1 */
+  --cor-borda: #ffffff;
+  --cor-superficie: #000000;
+  --cor-texto-botao: #000000;
+  --cor-link-visitado: #ff9cff;
+  --cor-erro: #ff8a65;
+}
+/* Bordas e sublinhados mais grossos para reforçar as formas. */
+:root[data-cor="contraste"] :is(article, fieldset, th, td, header, footer) { border-width: 2px; }
+:root[data-cor="contraste"] a { text-decoration-thickness: 2px; }
+
+
+/* ==========================================================================
+   6.2  TAMANHO DO TEXTO
+   O QUE FAZ: aumenta TUDO que usa rem (textos, botões, espaços) em 25% ou 50%.
+   POR QUÊ: o site foi escrito em rem, então basta mudar o tamanho-raiz.
+   (WCAG 1.4.4). Isto complementa o zoom do navegador, útil em celulares.
+   ========================================================================== */
+:root[data-tamanho="125"] { font-size: 125%; }
+:root[data-tamanho="150"] { font-size: 150%; }
+
+
+/* ==========================================================================
+   6.3  LEITURA FACILITADA (dislexia, baixa visão, TDAH)
+   ========================================================================== */
+
+/* FONTE DE LEITURA FACILITADA
+   O QUE FAZ: troca a fonte por outras com letras largas e bem diferentes
+   entre si (b/d, p/q, I/l), recomendadas por associações de dislexia.
+   Fontes "Atkinson Hyperlegible" e "Lexend" só funcionam se estiverem
+   instaladas; Verdana e Tahoma existem na maioria dos computadores.
+   DICA: para garantir a fonte para todos, baixe o arquivo .woff2 da
+   Atkinson Hyperlegible, guarde em fonts/ e declare com @font-face (arquivo
+   local, sem depender de internet). */
+:root[data-dislexia="true"] {
+  --fonte-base: "Atkinson Hyperlegible", Lexend, Verdana, Tahoma, "Trebuchet MS", sans-serif;
+}
+
+/* TEXTO À ESQUERDA (opção própria OU parte do modo dislexia)
+   O QUE FAZ: desliga .texto-justificado. O texto justificado cria
+   "rios" de espaço entre as palavras que atrapalham a leitura (WCAG 1.4.8). */
+:root[data-esquerda="true"] .texto-justificado,
+:root[data-dislexia="true"] .texto-justificado {
+  text-align: left;
+  text-justify: auto;
+  hyphens: manual;
+  -webkit-hyphens: manual;
+}
+
+/* MAIS ESPAÇO NO TEXTO
+   O QUE FAZ: aplica os valores do critério WCAG 1.4.12: entrelinha de 1,5 ou
+   mais (usamos 1,8), espaço entre letras de 0,12em, entre palavras de 0,16em
+   e entre parágrafos de 2x o tamanho da fonte. */
+:root[data-espacamento="true"] body {
+  line-height: 1.8;
+  letter-spacing: 0.12em;
+  word-spacing: 0.16em;
+}
+:root[data-espacamento="true"] p + p { margin-top: 2em; }
+/* Campos e botões não herdam letter-spacing sozinhos: forçamos. */
+:root[data-espacamento="true"] :is(button, input, textarea) {
+  letter-spacing: inherit;
+  word-spacing: inherit;
+}
+
+/* DESTACAR LINKS
+   O QUE FAZ: links em negrito, sublinhado de 3px e fundo suave. Fica fácil
+   achar o que é clicável, sem depender da cor (WCAG 1.4.1). */
+:root[data-links="true"] a:not(.skip-link) {
+  font-weight: 700;
+  text-decoration-thickness: 3px;
+  background: var(--cor-superficie);
+  padding-inline: 0.2em;
+  border-radius: 0.25rem;
+}
+
+/* REDUZIR ANIMAÇÕES (escolha manual)
+   O QUE FAZ: mesma regra do @media (prefers-reduced-motion) da seção 5, mas
+   ligada por um botão. Útil para quem não sabe mexer nas configurações do
+   sistema (WCAG 2.3.3). */
+:root[data-movimento="true"] *,
+:root[data-movimento="true"] *::before,
+:root[data-movimento="true"] *::after {
+  transition: none !important;
+  animation: none !important;
+  scroll-behavior: auto !important;
+}
+
+
+/* ==========================================================================
+   6.4  BOTÃO "ACESSIBILIDADE" E PAINEL DE OPÇÕES
+   ========================================================================== */
+
+/* Melhoria progressiva: sem JavaScript o botão ficaria sem função, então só
+   aparece com a classe "js" no <html>. */
+#botao-acessibilidade { display: none; }
+.js #botao-acessibilidade { display: inline-flex; }
+
+/* O painel flutua sobre a página (position: fixed), então não aumenta a
+   altura do cabeçalho fixo. z-index 40 fica acima do cabeçalho e do rodapé
+   (20) e do skip link (30). max-height + overflow: se a tela for baixa ou o
+   texto estiver grande, o painel rola por dentro (WCAG 1.4.10). */
+.painel-a11y {
+  position: fixed;
+  top: var(--espaco-s);
+  right: var(--espaco-s);
+  z-index: 40;
+  width: min(28rem, calc(100% - 1rem));
+  max-height: calc(100vh - 1rem);
+  max-height: calc(100dvh - 1rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--espaco-m);
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  border: 3px solid var(--cor-primaria);
+  border-radius: var(--raio);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.35);
+}
+.painel-a11y[hidden] { display: none; }
+
+.painel-a11y__topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espaco-m);
+  margin-bottom: var(--espaco-s);
+}
+.painel-a11y h2 { margin: 0; font-size: 1.25rem; }
+.painel-a11y h2:focus { outline: none; }   /* foco programático no título */
+
+.painel-a11y fieldset { margin-top: var(--espaco-m); }
+
+/* Cada opção é uma linha clicável de no mínimo 44px (WCAG 2.5.8), com o
+   texto explicando o efeito. Seletor mais específico que "fieldset label"
+   da seção 5, para o rótulo ocupar a largura toda. */
+.painel-a11y fieldset label {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espaco-s);
+  min-height: var(--alvo-minimo);
+  margin: 0;
+  padding: var(--espaco-xs) 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+.painel-a11y input[type="radio"],
+.painel-a11y input[type="checkbox"] {
+  flex: none;
+  margin-top: 0.2rem;
+}
+.painel-a11y small {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+/* Botão de ação secundária: contorno em vez de fundo cheio. */
+.painel-a11y .botao-secundario {
+  background: transparent;
+  color: var(--cor-primaria);
+}
+.painel-a11y .botao-secundario:hover {
+  background: var(--cor-superficie);
+  color: var(--cor-texto);
+  border-color: var(--cor-destaque);
+}
+
+.painel-a11y__status { font-weight: 600; min-height: 1.5em; }
+
+
+/* ==========================================================================
+   6.5  ENTENDIMENTO PARA QUALQUER PESSOA (linguagem simples e glossário)
+   Estilo dos blocos <details class="ajuda"> do HTML: um resumo em linguagem
+   simples e um glossário. O conteúdo fica recolhido; quem precisa abre.
+   ========================================================================== */
+.ajuda {
+  margin-top: var(--espaco-m);
+  padding: var(--espaco-s) var(--espaco-m);
+  border: 2px solid var(--cor-borda);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+}
+.ajuda summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--alvo-minimo);     /* área de clique de 44px */
+  font-weight: 600;
+  cursor: pointer;
+}
+.ajuda dt { margin-top: var(--espaco-s); font-weight: 700; }
+.ajuda dd { margin: 0; }
+
+/* Na seção "Sobre mim" (grid de 2 colunas em telas médias), o bloco ocupa
+   a linha toda em vez de ficar preso na coluna estreita da foto. */
+#sobre .ajuda { grid-column: 1 / -1; margin-top: 0; }
