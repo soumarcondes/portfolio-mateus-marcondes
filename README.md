@@ -3,7 +3,7 @@
 Portfólio profissional desenvolvido na disciplina **Desenvolvimento WEB I**
 do curso de Tecnologia em Gestão da Informação.
 
-**Site publicado:** https://USUARIO.github.io/portfolio-nome-sobrenome/
+**Site publicado:** https://soumarcondes.github.io/portfolio-mateus-marcondes/
 
 ## Tecnologias
 - HTML5 semântico
