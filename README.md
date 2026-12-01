@@ -13,7 +13,7 @@ do curso de Tecnologia em Gestão da Informação.
 
 ## Estrutura de pastas
 ```
-portfolio-nome-sobrenome/
+portfolio-mateus-marcondes/
 ├── index.html          página principal (sobre, formação, habilidades, projetos, contato)
 ├── projetos.html       lista completa de projetos com filtro
 ├── css/
